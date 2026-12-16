@@ -1,0 +1,190 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AUBE V4 — Dossier — Benchmark 04</title><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 04</a><a href="report.html">Report</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="critics.html">Critics</a><a href="evidence.html">Evidence</a><span>DeepSeek 1214 · Benchmark 04</span></header><main><h1>AUBE V4 — L’heure juste</h1>
+<p><strong>Project C · Fictional Parisian light atelier · product film &amp; campaign site</strong><br><strong>V4 pages:</strong> <code>repo/aube/</code> (site, player, viewer) · <strong>Source:</strong> <code>projects/aube-v4/</code> · <strong>Masters:</strong> <code>repo/aube/films/master/</code></p>
+<blockquote>
+<p><em>MINUIT 01 ne retient pas le soleil. C’est un instrument qui rend minuit lisible.</em></p>
+</blockquote>
+<h2>1. What V3 got wrong — and why V4 changed the idea</h2>
+<p>R3’s research dossier (<code>docs/research/aube-research.md</code>, sources in <code>aube-sources.json</code>) reviewed V1–V3, six V3 critic transcripts, three V3 prototypes and twelve contemporary references (Apple product films, Bang &amp; Olufsen, Aesop, teenage engineering, Ordinary Folk, ManvsMachine, ZEITGUISED, Studio Dumbar, Pentagram, Tobias Gremmler and others).</p>
+<p>V3 failed for a structural reason, not a rendering one:</p>
+<ul>
+<li><strong>The lamp changed identity between shots</strong> (spoked room lamp, thick triplet macro lens, segmented ring, ring-as-O).</li>
+<li><strong>“Bottled glass” was claimed while the macro looked clear/chrome</strong>, and the dial/odometer card read like a template infographic.</li>
+<li><strong>Typography was quarantined</strong> in a paper/ink interlude and then returned to the room; remove that interlude and the film was V2 in French.</li>
+<li><strong>Sound followed picture rather than composing the edit</strong> (−15.5 LUFS, 50% of cuts with a one-frame onset).</li>
+</ul>
+<p>V4 replaces the concept entirely. The new campaign territory is <strong>« L’HEURE JUSTE »</strong>: MINUIT 01 as a domestic optical instrument — a brass ring, an amber lens, a travertine base, two detents — that makes midnight legible. Type and product share one physics, so the film can never become “lamp render with text overlaid”.</p>
+<h2>2. Research → three prototypes → choice</h2>
+<p>R3 defined three prototypes mapped to the brief’s three axes. All three were implemented, rendered to 1080p24 MP4 with original sound, and reviewed as moving output (contact sheets + frame inspection) before committing:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Prototype</th>
+<th>Axis</th>
+<th>Length</th>
+<th align="right">What it does</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td><strong>Minuit mis au point</strong></td>
+<td>Expressive kinetic typography</td>
+<td>7.0 s</td>
+<td align="right">On a black optical bench, MINUIT snaps into focus letter by letter with blur/aberration ghosts; an aperture ring stops down over the O; a detent rail warms the type 2700 → 2300 → 2100 K; the aperture closes to a full stop and opens on AUBE.</td>
+<td>Strongest pure graphic system; wins typographic precision, but proves neither material nor product.</td>
+</tr>
+<tr>
+<td>02</td>
+<td><strong>Fonte, souffle, veille</strong></td>
+<td>Cinematic material storytelling</td>
+<td>7.5 s</td>
+<td align="right">One continuous macro-to-hero move on the canonical lamp: ring glint, lens seating in the bezel, filament wake, two dial detents, final title.</td>
+<td>Best direct material proof; lacks a campaign idea beyond the object.</td>
+</tr>
+<tr>
+<td>03</td>
+<td><strong>Impression Minuit</strong></td>
+<td>Experimental 3D object × typography × transition</td>
+<td>7.5 s</td>
+<td align="right">NUIT lifts off paper as four lacquer sorts, rides a brass rail behind the lens, warms through the amber glass, then the ring rolls across an editorial page into an AUBE end card.</td>
+<td><strong>Selected.</strong> The only direction where type cannot be removed from the frame without breaking the image.</td>
+</tr>
+</tbody></table>
+<p>The final film keeps P3’s grammar and imports P2’s material beat (lens seating, ignition, two detents) and P1’s optical precision (typeset numbers, temperature rail, detent ticks).</p>
+<h2>3. Canonical product — MINUIT 01</h2>
+<p>A single procedural factory, <code>createMinuit()</code> in <code>projects/aube-v4/src/lamp.js</code>, is imported unchanged by all three prototypes, the final film and the interactive viewer. No shot re-models the lamp.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ring</td>
+<td>One continuous satin-brass torus, Ø 460 mm outer, 38 mm visual band, polished outer edges and inner bezel, hub barrel, three 30°/150°/270° spokes (270° continues into the stem)</td>
+</tr>
+<tr>
+<td>Lens</td>
+<td>Hand-blown honey-amber lens Ø 296 mm, convex front surface, second inner triplet layer, two visible glass bubbles, rim torus; physical material with transmission, thickness, IOR 1.49 and amber attenuation</td>
+</tr>
+<tr>
+<td>Filament</td>
+<td>Brass-capped horizontal capsule at centre, emissive 2700 → 2100 K; supplies the visible warm core</td>
+</tr>
+<tr>
+<td>Stem</td>
+<td>Satin-brass tube with base flange, two collar rings, yoke and ring link</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Travertine lathe drum Ø 220 mm × 90 mm with brass foot ring, brass stripe and plinth-mounted knurled dial (16 knurls, polished face, dark index mark)</td>
+</tr>
+<tr>
+<td>Dial</td>
+<td>Rotates −0.45 → +0.45 rad across two detents: 2700 K (click 1) → 2300 K (click 2) → 2100 K</td>
+</tr>
+<tr>
+<td>Contacts</td>
+<td>Base always on the slab; stem always seated; ring fixed to stem; lens seats along +z within the bezel and is never detached in hero context</td>
+</tr>
+<tr>
+<td>Light</td>
+<td>Custom PMREM studio environment (warm softbox, left strip, cool rim strip, top strip, glint card) + key spot, cool rim spot, rake spot, back glow, practical lamp light and fill</td>
+</tr>
+</tbody></table>
+<h2>4. The final film — six movements, 25.0 s</h2>
+<p><strong>Format:</strong> 1920 × 1080, 24 fps, 600 frames, H.264 High / yuv420p + AAC 48 kHz stereo. <strong>Master:</strong> <code>repo/aube/films/master/aube-v4-final-1080p.mp4</code> (78–82 MB). <strong>Web:</strong> <code>repo/aube/films/final-720.mp4</code> (5.1 MB).</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Movement</th>
+<th>Picture</th>
+<th>Typography / copy</th>
+<th>Sound cues</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.0–3.2</td>
+<td><strong>I · Le noir</strong></td>
+<td>Low raking light opens across a cream sheet on travertine; printed NUIT emerges from shadow. Camera pushes in slowly.</td>
+<td><code>AUBE — ATELIER DE LUMIÈRE, PARIS</code>; <code>Une feuille, un mot encore dans l’ombre.</code></td>
+<td>Room air, paper fibre, soft raking-air swell</td>
+</tr>
+<tr>
+<td>3.2–8.6</td>
+<td><strong>II · Le signe</strong></td>
+<td>NUIT lifts off the sheet as four indigo lacquer sorts with gilt Bodoni letters; they rotate upright, land on a brass rail, line up left of the lamp and glide right behind the amber lens. The lamp wakes as they pass; N and U are visible through the glass, I and T emerge at right. Camera arcs from paper to lens.</td>
+<td><code>MINUIT 01 — instrument de lumière</code>; tiny rail legend <code>N · U · I · T → LA LUMIÈRE</code></td>
+<td>Paper flicks, four brass/wood rail clacks, travel glide, four glass partials, 50 Hz wake, ignition swell</td>
+</tr>
+<tr>
+<td>8.6–13.0</td>
+<td><strong>III · La matière</strong></td>
+<td>Amber bloom cut. Macro: the lens settles into its bezel and locks; the filament blooms and the ring flashes; camera pulls back to a three-quarter hero.</td>
+<td>Top-left stamps: <code>LAITON TOURNÉ — le cercle, la tige, le socle</code>; <code>VERRE SOUFFLÉ — une lentille ambrée, 296 mm</code>; <code>TRAVERTIN — mat, et lent à se réchauffer</code></td>
+<td>Down-sweep bloom + sub thud, brass glow, glass settle, bezel lock, ignition breath, stamps</td>
+</tr>
+<tr>
+<td>13.0–17.0</td>
+<td><strong>IV · Le réglage</strong></td>
+<td>Cut to the base: knurled dial macro. Two ratchet steps rotate the dial and shift the scene from 2700 K to 2300 K to 2100 K; the lens deepens from honey to amber; camera lifts toward the hero.</td>
+<td><code>Deux clics. La nuit se réchauffe.</code>; 2700 K / 2300 K / 2100 K rail</td>
+<td>Two ratchet runs, detent clicks + low thunks + brass ring partials, temperature hum</td>
+</tr>
+<tr>
+<td>17.0–21.0</td>
+<td><strong>V · La mise en page</strong></td>
+<td>Editorial paper field: giant Bodoni <em>L’HEURE</em>, oxide italic <em>juste</em>, material line and column copy. The physical ring (same factory, warmed) rolls across the page from left to right, lenses the type behind it, then accelerates as a radial wipe.</td>
+<td>Diegetic page copy: <code>L’HEURE juste</code>, <code>Verre soufflé. Laiton massif. Travertin.</code>, <code>2700 → 2100 K · DEUX CLICS</code></td>
+<td>Page swish, 16 rolling-paper impulses, brass ring pulse, wipe swell, downbeat</td>
+</tr>
+<tr>
+<td>21.0–25.0</td>
+<td><strong>VI · Le titre</strong></td>
+<td>Slow camera settle on MINUIT 01 glowing on travertine; a cream sheet in the foreground carries the projected word AUBE. The lamp dims and the frame fades to quiet dark.</td>
+<td><code>AUBE</code> projected on paper; lockup: <code>MINUIT 01</code> / <code>L’heure juste.</code> / <code>AUBE — ATELIER DE LUMIÈRE, PARIS</code> / <code>VERRE SOUFFLÉ · LAITON MASSIF · TRAVERTIN</code></td>
+<td>Warm hum, glass settle, lockup tick, lamp dim sweep, fade</td>
+</tr>
+</tbody></table>
+<p><strong>Spelling check:</strong> <code>AUBE</code> (never “AUBOE”) appears on every title, page, film frame caption, and QA grep. No chapter numbers or corner HUD on the film image; micro labels are left-aligned with generous margins.</p>
+<h2>5. Pipeline</h2>
+<ul>
+<li><strong>One paused timeline:</strong> <code>renderAt(t)</code> in <code>projects/aube-v4/src/main.js</code> computes camera, lights, lamp state, sorts, editorial ring, UI canvas and shader uniforms absolutely for any <code>t</code>. No simulation state accumulates between frames.</li>
+<li><strong>Rendering:</strong> Three.js r187 WebGLRenderer at 1920 × 1080 with 4× MSAA HalfFloat composer; <code>RenderPass → UnrealBloomPass → OutputPass → GradeOverlay</code>. The <code>GradeOverlay</code> shader adds split-tone contrast, vignette, film grain, a fade multiplier, and composites the 1920 × 1080 Canvas2D typography layer in the same pass (so capture includes 3D + type + grade in one canvas).</li>
+<li><strong>Capture:</strong> Playwright-core + system Chrome (ANGLE Metal), <code>canvas.toDataURL(&#39;image/jpeg&#39;, 0.93)</code> per frame, FFmpeg H.264 encode + AAC mux. 600 final frames captured in <strong>13.5 s</strong>; 528 prototype frames in <strong>10.9 s</strong>.</li>
+<li><strong>Fonts:</strong> Bodoni Moda, Manrope, DM Mono loaded via <code>document.fonts.load</code> before the first frame; same files bundled in the site.</li>
+<li><strong>Determinism:</strong> textures and paper fibre use seeded PRNGs; no <code>Math.random</code> touches frame logic.</li>
+<li><strong>Sound:</strong> <code>scripts/aube/make_sound.mjs</code>, pure Node DSP at 48 kHz stereo: modal brass/glass banks, filtered-noise bands, clicks, thuds, ratchets, rolling impulses, hum and air. No samples, no music, no external assets. Final: <strong>−16.5 LUFS integrated</strong>, true peak <strong>−0.7 dBFS</strong>; prototypes −16.8 / −15.5 / −14.3 LUFS.</li>
+</ul>
+<h2>6. Campaign site &amp; interactive model</h2>
+<p><code>repo/aube/</code> is a polished dark editorial campaign page, not a folder of files:</p>
+<ul>
+<li>Film hero with poster CTA, 6 chapter seek buttons wired to the video, download link to the 1080p master.</li>
+<li><strong>MINUIT 01</strong> section with an embedded <strong>interactive WebGL viewer</strong> (<code>viewer.html</code>, built from <code>lamp.js</code> and the same PMREM studio): drag to rotate, wheel to zoom, power toggle and 2700 / 2300 / 2100 K buttons. This is a second, independent demonstration that the model is canonical.</li>
+<li><strong>Prototypes</strong> section with embedded 1080p videos for P1, P2 and P3, verdicts and why P3 was chosen.</li>
+<li><strong>Sound</strong> section with waveform image, cue list, LUFS/peak data and WAV download.</li>
+<li><strong>Dossier</strong> section with storyboard contact sheet, production notes and honest limits.</li>
+<li>Responsive at 1440 × 900 and 390 × 844; 0 console/HTTP errors; 0 horizontal overflow.</li>
+</ul>
+<h2>7. Verification</h2>
+<ul>
+<li><strong>Media integrity:</strong> FFprobe confirms 25.000 s, 600 frames, 1920 × 1080, 24/1 fps, yuv420p, H.264 + AAC stereo 48 kHz. <code>blackdetect</code> found no black segment ≥ 0.25 s; <code>freezedetect</code> found no unintended freeze in the final film. Prototype freezes detected are intentional holds (P1 aperture hold; P3 end card).</li>
+<li><strong>Visual review:</strong> 25-frame contact sheet (<code>evidence/aube/sheets/final-contact-sheet.jpg</code>), transition frames at 8.55/8.8/9.2/13.0/16.5/17.1/20.75/21.1/24.6/24.9 s, and key stills (<code>projects/aube-v4/assets/stills/</code>).</li>
+<li><strong>QA captures:</strong> <code>evidence/qa/aube-01-hero.png</code> … <code>aube-08-viewer-warm.png</code>, <code>aube-m1-hero.png</code>, <code>aube-m2-lamp.png</code>.</li>
+<li><strong>Walkthrough:</strong> <code>repo/assets/videos/aube-v4-site-walkthrough.mp4</code> (film playback → chapter seek → lamp viewer interaction → prototypes → sound → dossier).</li>
+</ul>
+<h2>8. Honest limits</h2>
+<ul>
+<li><strong>Glass is physical-material approximation, not spectral light transport.</strong> Transmission + attenuation + dispersion-like layering read as honey amber in hero light, but there are no true simulated caustics; the lens macro is the brightest, most bloom-dependent passage and can look closer to glowing light than to glass in motion.</li>
+<li><strong>The lens-seat beat is a compressed transition.</strong> It starts with the lens slightly proud/tilted and seats it within 1.4 s; in a longer production this would be shown as a longer mechanical sequence with a visible bezel rail.</li>
+<li><strong>Type-dominant recognition.</strong> A blind critic noted that NUIT is very strong in the opening and could compete with AUBE recall; the final correction places AUBE on paper for the last 4 s, but the balance is worth a human review.</li>
+<li><strong>Critic evidence was partially from contact sheets.</strong> Motion quality, easing and sound cannot be scored from stills; pilot blind sessions C1/C2 also saw a crop defect in the original 16:10 composite pack (mobile screenshots and 16:9 film frames were cropped), so those sessions were superseded by corrected packs and fresh critics C3/C4. Motion and audio acceptance remain the owner’s.</li>
+<li><strong>No human listened to the soundtrack in this session.</strong> Loudness, peak, timeline intent and waveform were checked; timbre and mix pleasure were not judged by ear.</li>
+<li><strong>No third-party film reference footage</strong> was embedded in the critic pack (no licensed frames); comparisons to professional campaigns are qualitative.</li>
+</ul>
+<h2>9. Provenance</h2>
+<p>All imagery, 3D geometry, textures, typography, code and sound are original to this workspace. No image or video generators, no stock, no paid APIs. Fonts: Bodoni Moda, Manrope, DM Mono (SIL OFL). AUBE and MINUIT 01 are fictional; no real atelier, product or client is represented.</p>
+</main><footer class="doc"><span>Benchmark 04 — Beyond the Expected · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a> · <a href="evidence.html">Evidence index</a></span></footer></body></html>

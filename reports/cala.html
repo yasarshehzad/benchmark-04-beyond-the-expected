@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CALA LUME V4 — Dossier — Benchmark 04</title><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 04</a><a href="report.html">Report</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="critics.html">Critics</a><a href="evidence.html">Evidence</a><span>DeepSeek 1214 · Benchmark 04</span></header><main><h1>CALA LUME V4 — The island that breathes</h1>
+<p><strong>Project B · Fictional Mediterranean island · browser 3D</strong><br><strong>V4 build:</strong> <code>repo/cala-lume/</code> · <strong>Source:</strong> <code>projects/cala-lume-v4/</code> · <strong>Captures:</strong> <code>evidence/cala/</code></p>
+<blockquote>
+<p><em>“Wander slowly. The island does the rest.”</em></p>
+</blockquote>
+<h2>1. What V4 set out to fix</h2>
+<p>R2’s research (<code>docs/research/cala-research.md</code>) examined V1–V3 and fourteen references including <em>Alba: A Wildlife Adventure</em>, <em>A Short Hike</em>, <em>TOEM</em>, <em>Tchia</em>, <em>Dordogne</em>, <em>Townscaper</em>, Ghibli colour scripts and contemporary WebGL showcases. The V3 leaps (34 Forma assets, real harbour, Milo V3) were real, but the honest gaps were:</p>
+<ol>
+<li><strong>A single golden-hour square with a flat sea and no day.</strong> No second act, no inhabitants beyond Milo and seagulls.</li>
+<li><strong>Style seams.</strong> Textured walls, flat emissive windows, faceted foliage, plastic sea and a plush semi-realistic cat sat in different visual languages.</li>
+<li><strong>No human life, no interiors, no shoreline behaviour, no soundscape.</strong></li>
+<li><strong>Milo could only walk and crossfade</strong>, with no autonomous life or player control.</li>
+</ol>
+<p>R2 proposed three directions: <strong>Vicòli &amp; Mare</strong> (living harbour town), <strong>The Cartographer’s Table</strong> (object-theatre diorama) and <strong>Bassa Marea</strong> (tide-driven cove). The V4 build synthesises them: <strong>Vicòli &amp; Mare’s living town</strong> inside <strong>a diorama-like whole-island overview</strong>, with <strong>Bassa Marea’s shoreline attention</strong> and <strong>an explorable third-person mode as Milo</strong>.</p>
+<h2>2. The world</h2>
+<h3>2.1 One authored island</h3>
+<p>A procedural 132 m × 132 m terrain mesh (156² quads desktop, 118² compact) replaces V3’s flat square:</p>
+<ul>
+<li><strong>Harbour &amp; quay (south):</strong> beacon/lighthouse, market stall, crates, fish baskets, rope coils, anchor, mooring posts, a long wooden pier, four moored gozzi bobbing on the swell, a breakwater rock field.</li>
+<li><strong>Piazza di San Lorenzo (first terrace):</strong> fountain, café, loggia, campanile, clustered houses, café sets, parasols, benches, lamps, noticeboard, bicycle, shrine, a majolica ring and paving slabs (individually tinted and merged).</li>
+<li><strong>Belvedere &amp; chapel (east, +6.15 m):</strong> chapel on the upper terrace, benches, lamp, path, cypress and olive groves; the east alley climbs from the piazza through an arch gate to the chapel.</li>
+<li><strong>Cucina di Assunta (west terrace) and Bottega di Tomaso (east terrace):</strong> new open-front cutaway interiors with full painted interiors, procedural furniture and props.</li>
+<li><strong>Cala dei Limoni (east beach):</strong> sand cove, parasol, towels, beached boat, path from the piazza.</li>
+<li><strong>Shoreline &amp; sea:</strong> analytic shader sea with animated vertex swell, depth-tinted shallows, moving caustic bands, Fresnel horizon, sun path and sparkle; three animated foam ribbons following the true waterline; instanced rock perimeter; sky dome with procedural gradient, sun/moon disc, stars and twenty drifting clouds.</li>
+</ul>
+<h3>2.2 Reused and re-dressed kit</h3>
+<p>36 GLB assets from V3 are reused — 34 curated environment models, Milo V3, seagull V3 — placed across 64 instances. Materials are re-tuned once globally: metals become satin, plaster/stone become matte, window emissives are registered for day/night control, and all lit windows, lantern emissives and lantern PointLights respond to the time of day. New geometry (terrain, water, foam, rocks, sky, clouds, trees, flowers, cloth lines, particles, interior cutaways, harbour details) is authored in code.</p>
+<h3>2.3 Time-of-day and atmosphere</h3>
+<p>Six colour scripts (dawn, morning, midday, afternoon, golden hour, night) are interpolated over a 5.5–23.5 h rail, with live sun/moon path, sky gradient, fog, water colours, window emission, practical lanterns, exposure, stars, cloud tint and bloom. Keyframes: dawn rose/lavender, clear midday cobalt, golden honey, dusk, deep indigo night with amber windows. Auto-play (“Let the day pass”) walks the full day in about 64 seconds.</p>
+<h3>2.4 Weather and movement</h3>
+<ul>
+<li>Wind strength modulates tree sway, shrubs, bougainvillea, laundry and bunting (per-vertex animated cloth), drifting petals/dust, cloud drift and bobbing boats.</li>
+<li>Gulls perch on lamp, loggia and beacon, switching between Idle and Peck; three gulls circle the harbour using the V3 Fly clip.</li>
+<li>Shore foam pulses procedurally around the real coastline.</li>
+</ul>
+<h2>3. The islanders</h2>
+<h3>3.1 Assunta Caruso, 72 — seed-keeper, cook, keeper of thresholds</h3>
+<p>Built in code in <code>src/residents.js</code> with a lathe-turned indigo linen dress, pleated hem, cream apron with bib/pocket and coral ties, coral neckerchief, rolled sleeves, mitten hands, brass spectacles with bridge and temples, silver bun, ivory headscarf with embroidered coral dots, scarf knot and tails, brass earrings. Approximate height 1.6 m at the scene scale.</p>
+<p><strong>Daily routine</strong></p>
+<ul>
+<li><strong>Dawn (05:30–08:12):</strong> watering basil outside the Cucina with a brass/sage watering can.</li>
+<li><strong>Morning (08:12–11:36):</strong> sweeping the piazza by the fountain with a besom broom.</li>
+<li><strong>Midday (11:36–15:36):</strong> sitting at the café terrace, shelling peas, greeting passers-by.</li>
+<li><strong>Afternoon (15:36–18:24):</strong> hanging herbs to dry at the cucina.</li>
+<li><strong>Golden hour (18:24–20:36):</strong> watering geraniums by the fountain.</li>
+<li><strong>Night (20:36–24:00):</strong> sitting on her bench watching the lanterns.</li>
+</ul>
+<p>Poses are procedural sine-driven target dictionaries (watering, sweeping, sitting, hanging, waving, gardening, walking) blended with exponential damping; blinking, idle breathing and head look-around overlays keep every state alive. Movement uses A* over an 18-node waypoint graph with circle obstacle checks.</p>
+<h3>3.2 Tomaso Vella, 19 — boatbuilder’s apprentice, lamplighter</h3>
+<p>Taller, lankier proportions (≈1.9 m at scene scale), ecru linen shirt with placket, buttons, collar and rolled cuffs, coral neckerchief, deep sea trousers, leather belt with brass buckle, boatbuilder’s canvas apron with pocket and tools, leather boots with soles, cobalt newsboy cap over thirteen hand-placed curls, warm skin, open smile. Props: fish/lemon crate (carry), long lamplighter’s pole with glowing lantern and point light, fishing rod.</p>
+<p><strong>Daily routine</strong></p>
+<ul>
+<li><strong>Dawn:</strong> sitting at the end of the pier, legs dangling, watching the water.</li>
+<li><strong>Morning:</strong> patrol ferrying the crate between quay and market stall (alternating waypoints every 9.5 s).</li>
+<li><strong>Midday:</strong> kneeling and hammering on the gozzo ribs outside the bottega.</li>
+<li><strong>Afternoon:</strong> mending nets at the east cove.</li>
+<li><strong>Golden hour:</strong> reaching up to light the quay lanterns.</li>
+<li><strong>Night:</strong> sitting at the end of the pier watching the beacon.</li>
+</ul>
+<p>Both islanders share the same clay/linen material language, soft rounded forms, contact shadow blobs, portrait lighting fill when focused, and sit on real furniture heights. Clicking a resident or roster chip cuts to a 3/4 portrait, opens a dossier drawer with bio, quote, facts and their day (current phase highlighted); body text is tied to the live state.</p>
+<h3>3.3 Milo V4 — ginger cat, self-appointed mayor</h3>
+<p>Reuses the V3 rig (35,718 triangles, 36 bones, eight clips) with V4 material tuning (matte fur, glossy eyes, softer whiskers) and a new controller (<code>src/milo.js</code>):</p>
+<ul>
+<li><strong>Warped crossfades:</strong> Walk ↔ WalkFast transitions crossfade with warp enabled and timeScale follows measured speed; player movement scales stride rate between 0.75–1.7.</li>
+<li><strong>Layered state machine:</strong> Idle → Groom/Sit/Stretch (one-shot with return) → Sleep at night; one-shot Pet returns to previous context via mixer <code>finished</code> events.</li>
+<li><strong>Autonomous errands:</strong> eight POIs around the island (fountain, café parasols, bench, quay, pier, loggia, belvedere, market); weighted selection shifts with time of day and proximity to residents; at night he walks to the café steps and sleeps, with breathing scale.</li>
+<li><strong>Contextual reactions:</strong> turns toward nearby residents while resting, stretches before moving on, responds to petting with rising hearts and a procedural purr + two small chirps; clicking Milo cuts to a dedicated open-paving close-up.</li>
+<li><strong>Player mode:</strong> “Walk with Milo” makes him the controllable character with smooth heading, speed-scaled animation, camera-relative WASD/arrow/joystick input, Shift scamper, obstacle sliding, terrain following, pier deck height, contextual prompts and E to pet or greet a nearby resident. Surface-aware footsteps play on stone, sand or wood.</li>
+</ul>
+<h2>4. Interiors, notebook and exploration</h2>
+<ul>
+<li><strong>Cucina di Assunta:</strong> open-front cutaway with terracotta/cream tiled floor, stone hearth with glowing embers, copper pots, chimney pipe, shelf of jars, majolica plates, table with bowl of lemons, rolling pin, dough, stool, hanging lemons/garlic, flower pots, timber lintel, tiled roof and warm lamp.</li>
+<li><strong>Bottega di Tomaso:</strong> workbench with tools, a half-built gozzo skeleton (keel, curved ribs, spine planks, trestles), tool board with saw/hammers, paint tins, rope coils, hanging net, glass floats, brush pot, blueprint, hanging lantern and tiled roof.</li>
+<li><strong>Island notebook:</strong> six unlockable stories (arrival, Assunta, Tomaso, Milo, golden hour, night) plus three place buttons that fly the camera to the cucina, bottega or belvedere. Progress is stored locally in the browser.</li>
+<li><strong>Instrument UI:</strong> timepiece with live time, phase name, day arc and auto-play; editorial headline that changes with each phase; resident roster with live activity; place label; prompt; controls hints; joystick on touch.</li>
+</ul>
+<h2>5. Sound</h2>
+<p>Original Web Audio synthesis in <code>src/audio.js</code>, no samples, no music, no downloads:</p>
+<ul>
+<li><strong>Beds:</strong> layered brown/pink surf with slow swell LFOs, breathing band-passed wind, high shimmering cicadas by day, pulse-modulated night crickets.</li>
+<li><strong>Events:</strong> randomized gull calls (sawtooth/triangle glide + noise), birdsong phrases, campanile bell with inharmonic partials, wind chimes, cat purr (AM-modulated low noise + chirps), surface-aware Milo footsteps in walk mode, UI ticks.</li>
+<li>All levels respond to hour and mode (walk mode lifts surf and footstep layers). Enabled on first user gesture via the intro/any pointer event; toggle in header.</li>
+</ul>
+<h2>6. Verification &amp; performance</h2>
+<ul>
+<li><strong>Browser QA (headless Chrome 159, ANGLE Metal, 1440 × 900):</strong> 0 page errors, 0 console errors, 0 failed requests; audio ready/running after gesture; 6/6 notebook stories unlocked; 59 fps measured after full interaction pass (60 fps earlier, 31 fps during another run with the critic sessions running concurrently).</li>
+<li><strong>Mobile compact profile (390 × 844, touch):</strong> 44 fps, zero horizontal overflow, coarse mode disables bloom and lowers DPR/shadow map; layout recomposed with hero copy, compact roster chips, drawer bottom sheet.</li>
+<li><strong>Counts:</strong> 36 loaded GLB assets, 64 placed instances, 71 circular obstacle/collision records, 8 Milo animation actions, ~1.99 M triangles counted across scene meshes and 11,017 mesh objects before frustum culling (heavy; see limits).</li>
+<li><strong>Captures:</strong> <code>evidence/cala/01-golden-hero.png</code> … <code>14-walk-pier.png</code>, mobile <code>m1-hero.png</code>, <code>m2-notebook.png</code>, <code>m3-walk.png</code>; portraits in <code>projects/cala-lume-v4/public/assets/portraits/</code>.</li>
+<li><strong>Walkthrough:</strong> <code>repo/assets/videos/cala-v4-walkthrough.mp4</code> (real Chrome: orbit → day rail → Assunta → Tomaso → pet Milo → notebook → cucina → bottega → walk mode).</li>
+</ul>
+<h2>7. Rejected work and fixes kept on record</h2>
+<ul>
+<li><strong>Hero framing:</strong> eight candidate camera setups (A–H) were rendered; many cropped the harbour or buried the piazza. Variant E (θ 0.45, φ 1.27, r 70, target −4/3.5/12) was selected.</li>
+<li><strong>First close-up system was blocked by scenery:</strong> Milo’s lens sat behind the fountain, Tomaso’s behind the market stall. Fixed with a cut to open paving for Milo and a reversed 3/4 camera on Tomaso.</li>
+<li><strong>Interior focus cameras initially looked at roofs</strong>; lowered pitch to 1.49 rad and moved a fig tree and bougainvillea that blocked the bottega.</li>
+<li><strong>Audio bug caught by QA:</strong> <code>terrainHeight</code> was referenced in <code>audio.js</code> for surface footsteps without import, causing a page error only in walk mode. Fixed and re-tested; 0 errors on final pass.</li>
+<li><strong>Portrait files 404s</strong> in early drawer tests were removed by capturing real engine portraits.</li>
+</ul>
+<h2>8. Honest limits</h2>
+<ul>
+<li><strong>Character animation is procedural, not performance-captured.</strong> Waving, watering, sweeping and sitting are readable and expressive but restricted; there are no bespoke turn-in-place, stair or interaction clips. Walk cycles can slide slightly on steep alley slopes.</li>
+<li><strong>Bodies are stylised clay figures.</strong> They are original, memorable and share the world’s language; they are not at the level of hand-animated game characters in <em>Alba</em> or <em>TOH</em>.</li>
+<li><strong>Performance headroom is limited</strong> by 1.99 M triangles and 11k mesh objects from reusing dense Forma GLBs; low-end mobile GPUs were not tested on real hardware.</li>
+<li><strong>Milo anatomy was not rebuilt from scratch.</strong> V4 keeps the V3 rig and improves materials, transitions, autonomy and contextual reactions; bone-level anatomy changes from V3 were not made.</li>
+<li><strong>Interiors are two cutaway stages</strong>, not fully navigable multi-room buildings; Milo cannot walk inside them. Collision is circle-based sliding, not a full navmesh for the player.</li>
+<li><strong>Music is intentionally absent</strong>, and audio quality was checked by measurement and code review, not by human listening.</li>
+</ul>
+<h2>9. Provenance</h2>
+<p>World, characters, props, terrain, shaders, audio and UI are original to this benchmark. V3 GLB kit assets (created in an earlier benchmark, Forma pipeline) are reused and re-dressed. Local fonts: Newsreader, Manrope, DM Mono (SIL OFL). Fictional island, people and stories.</p>
+</main><footer class="doc"><span>Benchmark 04 — Beyond the Expected · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a> · <a href="evidence.html">Evidence index</a></span></footer></body></html>

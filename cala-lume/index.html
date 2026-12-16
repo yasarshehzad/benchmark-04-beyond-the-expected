@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cala Lume — The island that breathes</title>
+  <meta name="description" content="Cala Lume is a living miniature Mediterranean island: a harbour, an alley, two islanders, Milo the cat, and a whole day passing over the stone.">
+  <meta name="theme-color" content="#18313c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318313c'/%3E%3Ccircle cx='32' cy='28' r='12' fill='%23f3b45c'/%3E%3Cpath d='M7 44c8-6 17-6 25 0s17 6 25 0' fill='none' stroke='%2388d4cd' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M12 52c6-4 12-4 18 0s13 4 20 0' fill='none' stroke='%23fff3dc' stroke-width='3' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-BkKaq8A8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-S6QKDZcz.css">
+</head>
+<body class="is-loading phase-golden">
+  <canvas id="world" aria-label="Interactive living miniature of the Mediterranean island Cala Lume. Orbit the island or walk with Milo using W A S D."></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Loading veil -->
+  <section class="loader" id="loader" aria-live="polite">
+    <div class="loader__sun" aria-hidden="true"></div>
+    <div class="loader__inner">
+      <p class="eyebrow">Favignana · 38°07′N 13°22′E</p>
+      <h1 class="loader__title">Cala <em>Lume</em></h1>
+      <p class="loader__sub">The island is waking. The coffee is on. Milo is already out.</p>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <p class="loader__status" id="loaderStatus">Unlocking the harbour gate…</p>
+    </div>
+    <div class="loader__horizon" aria-hidden="true"></div>
+  </section>
+
+  <!-- Opening invitation -->
+  <section class="intro" id="intro" aria-hidden="true">
+    <div class="intro__card">
+      <p class="eyebrow">An island, wide awake</p>
+      <h2>Some places are <em>looked at.</em><br>Cala Lume is <em>lived in.</em></h2>
+      <p class="intro__lede">A hand-built Mediterranean cove: one square, one harbour, a climbing alley, two islanders with a day of their own — and a ginger cat who has opinions about all of it.</p>
+      <div class="intro__actions">
+        <button class="btn btn--sun" id="btnEnter" type="button"><span>Step onto the quay</span><i aria-hidden="true">→</i></button>
+        <button class="btn btn--text" id="btnEnterQuiet" type="button">Enter without sound</button>
+      </div>
+      <p class="intro__note">Sound is original and procedural: surf, gulls, a bell, a purr. No music, no downloads. Best with headphones.</p>
+    </div>
+    <div class="intro__stamp" aria-hidden="true"><span>ISOLA DI<br>CALA LUME</span><b>·</b><span>ORA<br>DORATA</span></div>
+  </section>
+
+  <!-- App UI -->
+  <div class="app" id="app" aria-hidden="true">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome" aria-label="Cala Lume home">
+        <span class="brand__seal" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22.5" stroke="currentColor" stroke-width="1.1" opacity=".65"/><circle cx="24" cy="21" r="8.4" fill="#f3b45c"/><path d="M5 31c5.4-4 11-4 16.4 0s11.6 4 21.2 0" stroke="#fff3dc" stroke-width="2.1" stroke-linecap="round"/><path d="M8 37.4c4.6-3.2 9.8-3.2 14.6 0s10.4 3.2 16.6 0" stroke="#fff3dc" stroke-width="1.3" stroke-linecap="round" opacity=".68"/><path d="M24 3.6v3.2M24 41.2v3.2M3.6 24h3.2M41.2 24h3.2" stroke="currentColor" stroke-width="1.1" opacity=".55"/></svg>
+        </span>
+        <span class="brand__text"><b>CALA LUME</b><small>Piazza di San Lorenzo · Favignana</small></span>
+      </a>
+
+      <div class="timepiece" aria-label="Time of day">
+        <button class="timepiece__readout" id="timeReadout" type="button" title="Return to the island overview">
+          <span class="timepiece__time" id="timeText">19:10</span>
+          <span class="timepiece__name" id="timeName">Ora d’oro</span>
+        </button>
+        <div class="dayrail" id="dayrail">
+          <div class="dayrail__track" aria-hidden="true"></div>
+          <div class="dayrail__arc" aria-hidden="true"><span id="sunMark"></span></div>
+          <input id="timeSlider" type="range" min="5.5" max="23.5" step="0.01" value="19.17" aria-label="Hour of the day">
+          <div class="dayrail__ticks" aria-hidden="true"><span>06</span><span>09</span><span>13</span><span>17</span><span>20</span><span>23</span></div>
+        </div>
+        <button class="dayrail__play" id="btnAutoTime" type="button" aria-label="Let the day pass" title="Let the day pass"><span class="play-icon" aria-hidden="true">▶</span></button>
+      </div>
+
+      <nav class="actions" aria-label="Experience controls">
+        <button class="chip-btn" id="btnSound" type="button" aria-pressed="true" title="Toggle island sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5H4Z"/><path class="wave" d="M15.5 9a4.3 4.3 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+          <span>Sound</span>
+        </button>
+        <button class="chip-btn chip-btn--mode" id="btnWalk" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12c2.8-1.2 4.4-3.6 5-6 1.4 2 1.8 4 1.4 5.8 2.2-.3 4.2.2 5.6 1.4-2 .8-3.4 2.2-4.2 4.2-1.8-1.8-3.8-2.4-7.8-5.4Z"/><circle cx="16.6" cy="5.6" r="1.4"/></svg>
+          <span id="btnWalkLabel">Walk with Milo</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="hero-copy" id="heroCopy" aria-live="polite">
+      <p class="eyebrow" id="heroKicker"><span class="pulse-dot"></span>The hour the stone turns gold</p>
+      <h1 id="heroTitle">Wander slowly.<br><em>The island does the rest.</em></h1>
+      <p class="hero-copy__lede" id="heroLede">The passeggiata hasn’t started yet. Assunta is watering her basil, Tomaso is coiling rope on the quay, and Milo has claimed the warmest step in the square.</p>
+      <div class="hero-copy__meta"><span id="heroTemp">24° · breeze from the scirocco</span><span class="sep"></span><span id="heroActivity">Golden hour · 4 islanders awake</span></div>
+    </section>
+
+    <aside class="roster" id="roster" aria-label="Islanders">
+      <button class="islander" data-resident="assunta" type="button">
+        <span class="islander__portrait islander__portrait--a" aria-hidden="true"><i></i></span>
+        <span class="islander__text"><b>Assunta</b><small id="statusAssunta">Watering basil on the terrace</small></span>
+        <span class="islander__go" aria-hidden="true">↗</span>
+      </button>
+      <button class="islander" data-resident="tomaso" type="button">
+        <span class="islander__portrait islander__portrait--t" aria-hidden="true"><i></i></span>
+        <span class="islander__text"><b>Tomaso</b><small id="statusTomaso">Lighting the lamps along the quay</small></span>
+        <span class="islander__go" aria-hidden="true">↗</span>
+      </button>
+      <button class="islander islander--milo" id="btnMilo" type="button">
+        <span class="islander__portrait islander__portrait--m" aria-hidden="true"><i></i></span>
+        <span class="islander__text"><b>Milo</b><small id="statusMilo">Watching the harbour from the fountain</small></span>
+        <span class="islander__go islander__go--heart" aria-hidden="true">♥ Pet</span>
+      </button>
+    </aside>
+
+    <div class="place-label" id="placeLabel" aria-live="polite">
+      <span class="place-label__pin" aria-hidden="true"></span>
+      <span><b id="placeName">Piazza di San Lorenzo</b><small id="placeSub">Fountain · campanile · café terrace</small></span>
+    </div>
+
+    <div class="prompt" id="prompt" role="status"><kbd>E</kbd><span id="promptText">Pet Milo</span></div>
+
+    <footer class="bottombar">
+      <div class="hints" id="hints">
+        <span><b>Drag</b> to orbit</span><i></i><span><b>Scroll</b> to lean in</span><i></i><span><b>Click an islander</b> to meet them</span>
+      </div>
+      <div class="bottombar__stories">
+        <button class="story-btn" id="btnStories" type="button"><span class="story-btn__sun" aria-hidden="true"></span><span>Island notebook</span><b id="storyCount">0 / 6</b></button>
+        <button class="story-btn story-btn--quiet" id="btnPet" type="button"><span aria-hidden="true">♥</span><span>Pet Milo</span></button>
+      </div>
+      <div class="signature"><span>38°07′N 13°22′E</span><i></i><span>Hand-built in code · Three.js</span></div>
+    </footer>
+
+    <div class="joystick" id="joystick" aria-hidden="true"><span id="joystickKnob"></span></div>
+
+    <!-- Detail drawer: residents, notebook, info -->
+    <aside class="drawer" id="drawer" aria-hidden="true" aria-live="polite">
+      <button class="drawer__close" id="drawerClose" type="button" aria-label="Close panel">✕</button>
+      <div class="drawer__body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- WebGL fallback -->
+  <section class="fallback" id="fallback" hidden>
+    <div class="fallback__postcard">
+      <p class="eyebrow">Cartolina da Cala Lume</p>
+      <h2>The square is still here —<br><em>just shown as a postcard.</em></h2>
+      <div class="fallback__art" aria-hidden="true">
+        <svg viewBox="0 0 640 300" role="img" aria-label="Painted postcard of Cala Lume">
+          <defs><linearGradient id="fbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6f9f"/><stop offset=".62" stop-color="#f3b27b"/><stop offset="1" stop-color="#ffd9a4"/></linearGradient><linearGradient id="fbSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d8896"/><stop offset="1" stop-color="#164b66"/></linearGradient></defs>
+          <rect width="640" height="300" fill="url(#fbSky)"/><circle cx="470" cy="132" r="38" fill="#ffe1a1"/>
+          <path d="M0 190h640v110H0z" fill="url(#fbSea)"/><path d="M0 196c60-10 130 8 200 0s150-10 220 2 150 4 220-6v16c-72 10-150 12-220 4s-150-8-220 0-140 6-200-2z" fill="#7fd3c8" opacity=".42"/>
+          <g><rect x="60" y="120" width="108" height="86" fill="#edc88e"/><path d="M52 122l62-42 62 42z" fill="#c66743"/><rect x="88" y="148" width="20" height="30" fill="#315b76"/><rect x="128" y="148" width="20" height="30" fill="#315b76"/><rect x="106" y="160" width="24" height="46" fill="#8a5a40"/></g>
+          <g><rect x="190" y="104" width="80" height="104" fill="#e9b067"/><path d="M184 106l41-36 41 36z" fill="#bb5b3c"/><rect x="204" y="128" width="16" height="24" fill="#2e688d"/><rect x="240" y="128" width="16" height="24" fill="#2e688d"/></g>
+          <g><rect x="300" y="90" width="44" height="130" fill="#f0ddb7"/><path d="M294 90l28-34 28 34z" fill="#c66743"/><circle cx="322" cy="106" r="10" fill="#fff2d8"/><path d="M322 98v10l7 4" stroke="#34536a" stroke-width="2" fill="none"/><rect x="314" y="136" width="16" height="24" fill="#2e688d"/></g>
+          <g><rect x="400" y="124" width="130" height="84" fill="#f1d8af"/><path d="M390 126l74-42 76 42z" fill="#cd6c47"/><rect x="432" y="150" width="22" height="32" fill="#2f6784"/><rect x="478" y="150" width="22" height="32" fill="#2f6784"/></g>
+          <ellipse cx="322" cy="218" rx="72" ry="12" fill="#f4d9a9"/><rect x="312" y="198" width="20" height="20" fill="#d6c09e"/><ellipse cx="322" cy="196" rx="28" ry="7" fill="#7fc5c7"/>
+          <g fill="#fff6e7"><path d="M206 258l24-8 22 8-22 5z"/><path d="M194 256l-4-16 8 14z"/></g><circle cx="520" cy="232" r="15" fill="#f18b5f"/><path d="M536 232c10-6 18-6 26 0-8 6-16 6-26 0z" fill="#f6cf76"/>
+        </svg>
+      </div>
+      <p>Cala Lume needs WebGL to come alive. Your browser could not start the 3D scene, so here is the view from the quay instead. Everything else on this page still works.</p>
+      <button class="btn btn--sun" type="button" onclick="location.reload()"><span>Try again</span><i>↻</i></button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

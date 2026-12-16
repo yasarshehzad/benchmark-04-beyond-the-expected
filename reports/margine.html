@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MARGINE V4 — Dossier — Benchmark 04</title><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 04</a><a href="report.html">Report</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="critics.html">Critics</a><a href="evidence.html">Evidence</a><span>DeepSeek 1214 · Benchmark 04</span></header><main><h1>MARGINE V4 — The Tide Table</h1>
+<p><strong>Project A · Fictional architecture practice · Palermo / Lisbona</strong><br><strong>V4 build:</strong> <code>repo/margine/</code> · <strong>Source:</strong> <code>projects/margine-v4/</code>, <code>scripts/margine/</code> · <strong>Renders:</strong> <code>projects/margine-v4/assets/renders/</code></p>
+<blockquote>
+<p><em>“We build at the edge, where the sea has a say.”</em></p>
+</blockquote>
+<h2>1. What V4 set out to fix</h2>
+<p>R1’s research dossier (<code>docs/research/margine-research.md</code>) found that V1–V3 had already solved the obvious problems (V3 removed the overlay hero and added playable instruments), but three creative ceilings remained:</p>
+<ol>
+<li><strong>The imagery was still a rendered house, not an architectural position.</strong> V3’s plates read as warm, competent CG illustrations; the practice had no single ownable image.</li>
+<li><strong>The interface was still a portfolio pattern.</strong> Split editorial rail, scrubbable room, tidal sheet — all good, but all legible as “well-made architecture website”.</li>
+<li><strong>The dossiers were caption + spec sheets</strong>, not rich project files with drawings, material evidence and field notes.</li>
+</ol>
+<p>R1 developed three directions: <strong>The Tide Table</strong> (a physical working maquette on a drafting table you flood), <strong>Cinema of the Threshold</strong> (a scroll-directed film), and <strong>Salt Almanac</strong> (a specimen index). The producer selected <strong>The Tide Table</strong> because it turns the tidal idea from an ornament into the behaviour of one object, gives the practice a distinctive photographic language, and avoids the exhausted glossy-exterior CG look.</p>
+<h2>2. What was built</h2>
+<h3>2.1 The maquette (hero asset)</h3>
+<p>A fully procedural 1:50 sectional maquette of <strong>Casa Anfora</strong> sits on a dark walnut table:</p>
+<ul>
+<li><strong>Sectional building:</strong> three semicircular arches, six columns, entablature, roof slab, interior blind arches with warm lamps, travertine thresholds descending into the basin, an interior bath volume and a small planted islet.</li>
+<li><strong>Landscape:</strong> layered plaster/card terraces climbing behind, basswood plinth, basswood contour trees, olive trees, cypress, potted agave.</li>
+<li><strong>Water system:</strong> a real water surface inside a clear acrylic tray, plus a connected interior basin. The water plane and brass gauge indicator move together across four rendered tide states:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th align="right">Tide datum</th>
+<th>What changes in the section</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bassa marea</td>
+<td align="right">−0.40 m</td>
+<td>Lowest steps dry; basin shallow; reef stair exposed</td>
+</tr>
+<tr>
+<td>Marea media</td>
+<td align="right">±0.00 m</td>
+<td>Long basin mirrors the arches; loggia stays dry</td>
+</tr>
+<tr>
+<td>Marea alta</td>
+<td align="right">+1.00 m</td>
+<td>Sea covers the thresholds; lower basin fills</td>
+</tr>
+<tr>
+<td>Equinozio</td>
+<td align="right">+2.10 m</td>
+<td>Water reaches the column bases and enters the loggia</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Table evidence:</strong> pinned tracing paper with plan lines, brass ruler and ticks, pencil, spool of red thread with a curve running to the model, travertine/brass/terracotta samples, engraved brass plaque (<code>CASA ANFORA · SEZIONE Δ 1:50</code>).</li>
+</ul>
+<p>Rendered in <strong>Blender 5.2.5 LTS / Cycles CPU</strong>, 1440 × 900, 58 samples, OIDN denoise, AgX High Contrast. Four final stills: <code>projects/margine-v4/assets/renders/tide-{low,mean,high,equinox}.png</code>.</p>
+<h3>2.2 Field plates</h3>
+<p>Four full-scale “field record” plates were built procedurally in the same Blender script (<code>scripts/margine/plates.py</code>), 1280 × 800, 64 samples:</p>
+<ul>
+<li><strong>Casa Anfora</strong> — evening loggia and reflecting pool, loungers, agave, olive trees, bathers.</li>
+<li><strong>Soglia Civica</strong> — Lisbon market hall, three-arch facade, striped awnings, communal table, crates, bulbs.</li>
+<li><strong>Stanza del Vento</strong> — roofless stone belvedere on a grass headland, circular oculus framing the sea, linen curtain, walker and sitter.</li>
+<li><strong>Corte Salina</strong> — salt court at dusk, reflecting salt pan, arcade, vine pergola, long lantern-lit table.</li>
+</ul>
+<p>All geometry, materials and lighting are original. No stock photography, no image generators, no paid APIs.</p>
+<h3>2.3 The website</h3>
+<p>The site is a hand-built static application (no framework, no external requests) implementing <strong>The Tide Table</strong>:</p>
+<ul>
+<li><strong>Hero as instrument.</strong> The four maquette renders crossfade behind editorial copy. A brass-styled range control (mouse, keyboard, wheel, stop buttons) moves between four stops; the readout updates tide level, name, state sentence and a floating datum chip. Images preload quietly after first paint.</li>
+<li><strong>Practice.</strong> A cream paper spread with an oversized Bodoni statement, a two-column essay, pull quote and four statistics.</li>
+<li><strong>Works.</strong> Four project rows on umber, each opening a full-screen paper <strong>dossier</strong>: title, italic sub, six facts, essay with standfirst, quote, <strong>two SVG drafting sheets</strong> (plan/section tab switch), <strong>four material specimens</strong> with generated textures, three field notes, and an interactive visual column (plate / detail crop, thumbnails, click-to-enlarge lightbox).</li>
+<li><strong>Materials.</strong> Five specimen cards combining CSS material studies (stone, lime, brass, terracotta, wood) with honest use notes.</li>
+<li><strong>Workshop note &amp; colophon.</strong> Fictional studio letter, contact details, originals statement, links to V3/V2 and the Benchmark 04 report.</li>
+<li><strong>Navigation &amp; deep links.</strong> Prev/next inside dossiers, ← → keys, Esc, hash deep links (<code>#work-casa-anfora</code>), browser back, focus trap, restored focus, skip link, AA-oriented contrast and reduced-motion support.</li>
+<li><strong>Mobile.</strong> Independent recomposition at ≤920 px: full-bleed maquette plate, title and gauge below, stacked rows, full-screen scrollable dossier with plate first, 2-column facts, pannable SVG sheets (min-width 560 px) and no horizontal page overflow.</li>
+</ul>
+<p>Typography: <strong>Bodoni Moda</strong> display/italic, <strong>Manrope</strong> UI/body, <strong>DM Mono</strong> data. Palette: umber <code>#130f0c</code>, paper <code>#f2ecdf</code>, brass <code>#c79a55</code>, oxide <code>#a2492e</code>, salt <code>#3e737c</code>.</p>
+<h3>2.4 Drafted sheets</h3>
+<p>Eight original SVG sheets (four plans, four sections) were authored in <code>js/drawings.js</code> rather than generated by an image model: poché wall fills, hatch patterns, water and paving patterns, dimension strings, level markers, scale bars, north arrows and title blocks. The site embeds them inline so they remain crisp and searchable.</p>
+<h2>3. Verification</h2>
+<ul>
+<li><strong>Browser QA:</strong> 0 console errors, 0 page errors, 0 failed requests; no horizontal overflow at 1440 × 900 and 390 × 844.</li>
+<li><strong>Tested interactions:</strong> all 4 tide stops and slider, 4 dossiers, plan/section tabs, detail view, lightbox open/Esc, dossier cycling, deep link, mobile menu, scroll reveals.</li>
+<li><strong>Captures:</strong> <code>evidence/qa/margine-01-hero.png</code>, <code>margine-02-equinox.png</code>, <code>margine-03-practice.png</code>, <code>margine-04-works.png</code>, <code>margine-05-dossier.png</code>, <code>margine-06-section.png</code>, <code>margine-07-dossier2.png</code>, <code>margine-08-materials.png</code>, <code>margine-m1-hero.png</code>, <code>margine-m2-gauge.png</code>, <code>margine-m3-works.png</code>, <code>margine-m4-dossier.png</code>.</li>
+<li><strong>Walkthrough recording:</strong> <code>repo/assets/videos/margine-v4-walkthrough.mp4</code> (~40 s, real Chrome).</li>
+<li><strong>Payload:</strong> 1.07 MB cold transfer for the initial desktop page (16 resources).</li>
+</ul>
+<h2>4. Failures and discarded work kept on record</h2>
+<ul>
+<li><strong>Cycles Metal was unusable on this machine:</strong> a trivial 640 × 400 sphere probe took <strong>597 s</strong> on Metal (307 s on retry) versus <strong>1.05 s</strong> on CPU. All MARGINE renders were therefore produced on Cycles CPU; this shaped the sample and geometry budgets.</li>
+<li><strong>First maquette proxies were overlit and pale</strong>; the site’s dark-table concept only worked after switching walnut/stone colours to darker bases, lowering fill and exposure, and adding a raking key. Proxy stills are retained (<code>proxy-tide-mean.png</code>, <code>proxy-plate-*.png</code>).</li>
+<li><strong>First dossier plate was cropped</strong> because the right panel was a tall flex item using <code>object-fit: cover</code>; the visual column became a sticky 16:10 plate with its own height, and the mobile grid received <code>min-width: 0</code>.</li>
+<li><strong>Hero framing needed six iterations</strong> before the model fit the frame with table space on the left for type.</li>
+</ul>
+<h2>5. Honest limits</h2>
+<ul>
+<li><strong>Plates remain illustrative.</strong> The maquette is the strongest visual; the full-scale plates are clean procedural scenes but figures are simplified mannequins, trees are clustered icospheres and materials lack photographic micro-detail. They are a visible step above V3 in composition and cohesion, not a MIR-grade leap in photorealism.</li>
+<li><strong>Directing people and plants procedurally has a ceiling.</strong> A more patient production would use sculpted figures, leaf cards and scanned surfaces.</li>
+<li><strong>No WebGL 3D model on the site.</strong> The tide table is pre-rendered stills driven by the gauge; the interaction is real but not a navigable real-time model.</li>
+<li><strong>Blind critics only saw stills.</strong> Motion, slider feel and scroll pacing were not part of their scoring.</li>
+</ul>
+<h2>6. Provenance</h2>
+<p>Every pixel in the V4 MARGINE build originates in this workspace: Blender Python geometry/materials (<code>scripts/margine/lib.py</code>, <code>render_maquette.py</code>, <code>plates.py</code>), inline SVG, CSS and JS. Local open-source fonts (Bodoni Moda, Manrope, DM Mono; SIL OFL) are bundled. Fictional practice, projects and clients.</p>
+</main><footer class="doc"><span>Benchmark 04 — Beyond the Expected · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a> · <a href="evidence.html">Evidence index</a></span></footer></body></html>

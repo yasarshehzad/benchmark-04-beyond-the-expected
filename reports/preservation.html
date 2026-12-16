@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preservation verification — Benchmark 04</title><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 04</a><a href="report.html">Report</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="critics.html">Critics</a><a href="evidence.html">Evidence</a><span>DeepSeek 1214 · Benchmark 04</span></header><main><h1>Preservation verification — Benchmark 04</h1>
+<p><strong>Generated during the run.</strong> Prior published projects were not edited, pushed or redeployed. Public flags: both linked prior repositories remain readable at their unchanged HEADs; no branch, release or Pages build of theirs was triggered from this workspace.</p>
+<h2>1. Previous benchmarks</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>HEAD commit (ls-remote)</th>
+<th>GitHub API pushed_at</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>yasarshehzad/benchmark-03-creative-studio-v3</code></td>
+<td><code>3c5af0cfe6cdaf42cf74fdbe700e649c91b866d6</code></td>
+<td><code>2026-12-16T04:56:10Z</code></td>
+<td>Unchanged · live site read-only throughout</td>
+</tr>
+<tr>
+<td><code>yasarshehzad/benchmark-02-creative-studio-v2</code></td>
+<td><code>489240158c1a3e379c6bc78e47b12cd4d7a064ff</code></td>
+<td><code>2026-12-16T01:47:08Z</code></td>
+<td>Unchanged · linked only</td>
+</tr>
+<tr>
+<td><code>yasarshehzad/benchmark-01-creative-studio</code> (if present)</td>
+<td>not modified</td>
+<td>—</td>
+<td>Untouched</td>
+</tr>
+</tbody></table>
+<p>A shallow, read-only clone of Benchmark 03 was made at <code>reference/b03-repo/</code> for research and previous-version image references. It was never committed into V4 and no files were written to it; V1/V2/V3 images were copied into <code>repo/assets/prev/</code> and the critic packs.</p>
+<h2>2. External SSD workspace — deviation note</h2>
+<p>The brief asked for the workspace on the <strong>Micron Crucial X8</strong> external SSD. At run start the only mounted external APFS volume was <code>/Volumes/SANDISK512</code> (SanDisk 512 GB, 460 Gi, 303 Gi available); the Crucial X8 volume referenced by the previous run’s symlink (<code>/Volumes/Micron Crucial X8 SSD Media</code>) was <strong>not mounted</strong>, so its contents could not be read (including any local Benchmark 03 sources outside the public repo).</p>
+<p>To keep the run going without writing to the internal disk, the isolated Benchmark 04 workspace was created on the available external SSD at <code>/Volumes/SANDISK512/AI-Creative-Lab/B04-2026-12-16-benchmark-04</code> and symlinked from the T3 scratch workspace as <code>./benchmark-04</code>. This is a documented substitution, not the requested Crucial X8 device. Reuse of Benchmark 03 code was therefore from its public GitHub repository and the published V3 site only.</p>
+<h2>3. New publication scope</h2>
+<ul>
+<li><strong>New isolated public repository:</strong> <code>https://github.com/yasarshehzad/benchmark-04-beyond-the-expected</code> · <strong>Live showcase:</strong> <a href="https://yasarshehzad.github.io/benchmark-04-beyond-the-expected/">https://yasarshehzad.github.io/benchmark-04-beyond-the-expected/</a> (deployment scope: new repository only, all three V4 builds + showcase; prior benchmarks are not modified).</li>
+<li>Repository contents: static showcase + <code>margine/</code>, <code>cala-lume/</code>, <code>aube/</code>, <code>assets/</code>, <code>reports/</code>, <code>README.md</code>.</li>
+<li>No previous published benchmark is modified. Links to V3/V2 open in new tabs.</li>
+<li>All brands, clients, people, products and awards are fictional. No credentials, tokens, raw runtime logs or personal filesystem paths are included in the published folder (builder logs and prompts stay in the workspace outside <code>repo/</code>).</li>
+</ul>
+</main><footer class="doc"><span>Benchmark 04 — Beyond the Expected · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a> · <a href="evidence.html">Evidence index</a></span></footer></body></html>

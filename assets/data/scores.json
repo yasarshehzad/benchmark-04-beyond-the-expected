@@ -1,0 +1,325 @@
+{
+  "generated": "2026-12-16T23:31:27.983407Z",
+  "critics": [
+    "C3",
+    "C4"
+  ],
+  "superseded_pilots": [
+    "C1",
+    "C2"
+  ],
+  "projects": {
+    "margine": {
+      "target": 90,
+      "labels": {
+        "A": "V3",
+        "B": "V4",
+        "C": "V2",
+        "D": "V1"
+      },
+      "v4": {
+        "scores": [
+          93.0,
+          88.5
+        ],
+        "mean": 90.75
+      },
+      "versions": {
+        "V1": {
+          "c3": 80.0,
+          "c4": 89.5,
+          "mean": 84.75
+        },
+        "V2": {
+          "c3": 86.5,
+          "c4": 83,
+          "mean": 84.75
+        },
+        "V3": {
+          "c3": 88.5,
+          "c4": 90,
+          "mean": 89.25
+        },
+        "V4": {
+          "c3": 93.0,
+          "c4": 88.5,
+          "mean": 90.75
+        }
+      },
+      "criteria": [
+        {
+          "name": "Originality",
+          "c3": 94.0,
+          "c4": 94.0,
+          "avg": 94.0
+        },
+        {
+          "name": "Art direction",
+          "c3": 95.0,
+          "c4": 92.0,
+          "avg": 93.5
+        },
+        {
+          "name": "Composition & typography",
+          "c3": 94.0,
+          "c4": 88.0,
+          "avg": 91.0
+        },
+        {
+          "name": "Visual craftsmanship",
+          "c3": 91.0,
+          "c4": 88.0,
+          "avg": 89.5
+        },
+        {
+          "name": "Interaction (inferred)",
+          "c3": 90.0,
+          "c4": 89.0,
+          "avg": 89.5
+        },
+        {
+          "name": "Technical execution",
+          "c3": 91.0,
+          "c4": 82.0,
+          "avg": 86.5
+        },
+        {
+          "name": "Production readiness",
+          "c3": 90.0,
+          "c4": 82.0,
+          "avg": 86.0
+        }
+      ],
+      "rankings": {
+        "C3": [
+          "V4",
+          "V3",
+          "V2",
+          "V1"
+        ],
+        "C4": [
+          "V3",
+          "V1",
+          "V4",
+          "V2"
+        ]
+      },
+      "picks": {
+        "C3": null,
+        "C4": null
+      }
+    },
+    "cala": {
+      "target": 93,
+      "labels": {
+        "A": "V2",
+        "B": "V4",
+        "C": "V3",
+        "D": "V1"
+      },
+      "v4": {
+        "scores": [
+          89.5,
+          89
+        ],
+        "mean": 89.25
+      },
+      "versions": {
+        "V1": {
+          "c3": 65.0,
+          "c4": 70,
+          "mean": 67.5
+        },
+        "V2": {
+          "c3": 79.0,
+          "c4": 79.5,
+          "mean": 79.25
+        },
+        "V3": {
+          "c3": 83.0,
+          "c4": 86.5,
+          "mean": 84.75
+        },
+        "V4": {
+          "c3": 89.5,
+          "c4": 89,
+          "mean": 89.25
+        }
+      },
+      "criteria": [
+        {
+          "name": "Originality",
+          "c3": 91.0,
+          "c4": 91.0,
+          "avg": 91.0
+        },
+        {
+          "name": "Art direction",
+          "c3": 94.0,
+          "c4": 90.0,
+          "avg": 92.0
+        },
+        {
+          "name": "World coherence",
+          "c3": 88.0,
+          "c4": 90.0,
+          "avg": 89.0
+        },
+        {
+          "name": "Characters & inhabitants",
+          "c3": 84.0,
+          "c4": 86.0,
+          "avg": 85.0
+        },
+        {
+          "name": "Animation & systems (inferred)",
+          "c3": 92.0,
+          "c4": 92.0,
+          "avg": 92.0
+        },
+        {
+          "name": "Composition & UI",
+          "c3": 88.0,
+          "c4": 86.0,
+          "avg": 87.0
+        },
+        {
+          "name": "Technical execution",
+          "c3": 88.0,
+          "c4": 85.0,
+          "avg": 86.5
+        },
+        {
+          "name": "Production readiness",
+          "c3": 87.0,
+          "c4": 87.0,
+          "avg": 87.0
+        }
+      ],
+      "rankings": {
+        "C3": [
+          "V4",
+          "V3",
+          "V2",
+          "V1"
+        ],
+        "C4": [
+          "V4",
+          "V3",
+          "V2",
+          "V1"
+        ]
+      },
+      "picks": {
+        "C3": null,
+        "C4": null
+      }
+    },
+    "aube": {
+      "target": 90,
+      "labels": {
+        "A": "V4",
+        "B": "V2",
+        "C": "V1",
+        "D": "V3"
+      },
+      "v4": {
+        "scores": [
+          82.5,
+          89.5
+        ],
+        "mean": 86.0
+      },
+      "versions": {
+        "V1": {
+          "c3": 75.0,
+          "c4": 82,
+          "mean": 78.5
+        },
+        "V2": {
+          "c3": 93.5,
+          "c4": 93,
+          "mean": 93.25
+        },
+        "V3": {
+          "c3": 87.0,
+          "c4": 90.5,
+          "mean": 88.75
+        },
+        "V4": {
+          "c3": 82.5,
+          "c4": 89.5,
+          "mean": 86.0
+        }
+      },
+      "criteria": [
+        {
+          "name": "Originality",
+          "c3": 82.0,
+          "c4": 88.0,
+          "avg": 85.0
+        },
+        {
+          "name": "Art direction",
+          "c3": 86.0,
+          "c4": 91.0,
+          "avg": 88.5
+        },
+        {
+          "name": "Composition & typography",
+          "c3": 88.0,
+          "c4": 89.0,
+          "avg": 88.5
+        },
+        {
+          "name": "Material craft",
+          "c3": 80.0,
+          "c4": 87.0,
+          "avg": 83.5
+        },
+        {
+          "name": "Motion & transitions (inferred)",
+          "c3": 82.0,
+          "c4": 88.0,
+          "avg": 85.0
+        },
+        {
+          "name": "Product truth & consistency",
+          "c3": 80.0,
+          "c4": 89.0,
+          "avg": 84.5
+        },
+        {
+          "name": "Technical execution",
+          "c3": 83.0,
+          "c4": 88.0,
+          "avg": 85.5
+        },
+        {
+          "name": "Production readiness",
+          "c3": 81.0,
+          "c4": 87.0,
+          "avg": 84.0
+        }
+      ],
+      "rankings": {
+        "C3": [
+          "V2",
+          "V3",
+          "V4",
+          "V1"
+        ],
+        "C4": [
+          "V2",
+          "V3",
+          "V4",
+          "V1"
+        ]
+      },
+      "picks": {
+        "C3": null,
+        "C4": null
+      }
+    }
+  }
+}

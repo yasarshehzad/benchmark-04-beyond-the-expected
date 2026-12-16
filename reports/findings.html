@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Playbook findings — Benchmark 04</title><link rel="stylesheet" href="doc.css"></head><body><header class="top"><a class="back" href="../">← Benchmark 04</a><a href="report.html">Report</a><a href="margine.html">MARGINE</a><a href="cala.html">CALA LUME</a><a href="aube.html">AUBE</a><a href="critics.html">Critics</a><a href="evidence.html">Evidence</a><span>DeepSeek 1214 · Benchmark 04</span></header><main><h1>What moved quality — and what didn’t</h1>
+<p><strong>Benchmark 04 · Playbook findings &amp; workflow adoption recommendations</strong></p>
+<h2>1. The short version</h2>
+<p>The gains in V4 did not come from adding features. They came from four changes in what the workflow could see and test:</p>
+<ol>
+<li><strong>A new unit of authorship for each project.</strong> MARGINE stopped treating the building as a rendered subject and made a physical working maquette the author of the image. CALA LUME stopped treating the square as a static set and made the day, the residents and two interiors the content. AUBE stopped using the lamp as a prop for type and made type and lamp obey one optical system.</li>
+<li><strong>One canonical source of truth.</strong> MINUIT 01 is one <code>createMinuit()</code> factory; the film, three prototypes and the interactive viewer all call it. The tidal maquette is one Blender scene rendered at four water levels. CALA’s island is one terrain function used by mesh, placement, resident navigation, Milo collision and camera grounding.</li>
+<li><strong>A deterministic timeline + fast frame capture.</strong> AUBE’s 600 final frames were rendered in 13.5 s and the 528 prototype frames in 10.9 s from a paused <code>renderAt(t)</code>. That speed made it possible to inspect, reject and correct frames repeatedly instead of treating a render as a one-off gamble.</li>
+<li><strong>Blind packs with an explicit evidence audit.</strong> When the first pilot critic pack was found to crop 16:9 film frames and portrait mobile screenshots into 16:10 tiles, the scoring was invalidated and re-run with corrected letterboxed packs. The evidence defect and superseded sessions are kept in the record.</li>
+</ol>
+<h2>2. Adopt</h2>
+<table>
+<thead>
+<tr>
+<th>Practice</th>
+<th>Evidence in this run</th>
+<th>Why it transfers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Maquette / physical-model hero</strong></td>
+<td>MARGINE’s maquette reads more photographically than any full-scale CG plate the workflow has produced across V1–V4, and gives the practice an ownable image</td>
+<td>Model-making hides the hardest CG problems (crowds, clothes, skin) while foregrounding composition, material and light. Works for architecture, products and brand worlds.</td>
+</tr>
+<tr>
+<td><strong>Canonical procedural product factory</strong></td>
+<td>AUBE: same lamp in P1–P3, final film and viewer; no drift between shots</td>
+<td>One source of truth removes the V3 failure mode (product face changing per shot) and makes every new shot cheaper.</td>
+</tr>
+<tr>
+<td><strong>Type drawn in a Canvas overlay composited inside the WebGL pass</strong></td>
+<td>AUBE: sharp Bodoni/Manrope/DM Mono in 3D scenes, exact tracking, no DOM/video capture mismatch</td>
+<td>Gives typographic control of a 2D layout with the lighting, bloom, grade and occlusion of the 3D scene in a single 1920×1080 frame.</td>
+</tr>
+<tr>
+<td><strong>Deterministic <code>renderAt(t)</code> + <code>canvas.toDataURL</code> capture</strong></td>
+<td>600 frames in 13.5 s; full storyboard inspectable within seconds</td>
+<td>Turns video from a long fragile build into an edit that can be re-cut and re-lit cheaply.</td>
+</tr>
+<tr>
+<td><strong>One cue list for picture and sound</strong></td>
+<td>AUBE sound script uses the same timestamps as the timeline; final −16.5 LUFS, peaks at detents and lens pass</td>
+<td>Sound stops being a late layer and becomes part of the edit.</td>
+</tr>
+<tr>
+<td><strong>Probe the render backend first</strong></td>
+<td>Cycles CPU 1.05 s vs Metal 597 s on the same trivial frame</td>
+<td>Ten-minute probe saves hours; never commit a render queue before timing a smoke test.</td>
+</tr>
+<tr>
+<td><strong>Blind pack aspect audit</strong></td>
+<td>Pilot sessions C1/C2 invalidated for scoring after crop defect; corrected packs used for C3/C4</td>
+<td>Blind comparisons are only as fair as the evidence geometry. Letterbox, never crop, mobile/wide assets; record the audit.</td>
+</tr>
+<tr>
+<td><strong>Small-model / same-model role separation</strong></td>
+<td>3 research leads produced 3 genuinely different directions per project; 4 critic sessions (2 pilot, 2 final) gave independent pressure</td>
+<td>Separate contexts with narrow jobs catch things the builder cannot see, at zero extra model spend under the subscription.</td>
+</tr>
+</tbody></table>
+<h2>3. Do differently next time</h2>
+<ul>
+<li><strong>Decimate or instance reused kit geometry.</strong> CALA LUME V4 reuses dense Forma GLBs and reaches ~1.99 M triangles across 11,017 meshes. Decimating houses/loggia with baked vertex colours, instancing repeated props (café sets, plants, crates) and merging static meshes per material should cut triangles by 50–70% before adding more world. Measure on real mid-range phones, not only headless M1/M4 Chrome.</li>
+<li><strong>Camera staging is part of the build.</strong> CALA’s first Milo and Tomaso close-ups looked into a fountain and a market stall; the first interior cameras looked at roofs. Every focus view needs a quick screenshot gate before it ships.</li>
+<li><strong>Don’t let small props own the silhouette.</strong> A moved tree and a moved bougainvillea turned two hidden interiors into the best views in the build. Blockout passes should include large vegetation and foreground props.</li>
+<li><strong>Add a human audio listen and a moving-footage critic.</strong> Stills and contact sheets cannot judge pacing, easing, hold length or timbre. The next benchmark should include at least one reviewer that watches the MP4 in motion and one human or spectrogram + listening pass on sound, or state explicitly that acceptance is deferred.</li>
+<li><strong>Replace figure/vegetation shortcuts where photorealism is the goal.</strong> MARGINE’s field plates need sculpted/photogrammetry-based vegetation and fewer, better-directed human figures seen from behind or in shade; procedural mannequins cap the realism.</li>
+<li><strong>Long research sessions need checkpoints.</strong> Provider transport retries stretched R1–R3 to ~95 minutes; R2 hit its 1200 s wrapper limit after writing its dossier but before its JSON. Children should write an outline within the first 10 minutes and update files incrementally.</li>
+</ul>
+<h2>4. Keep rejecting</h2>
+<ul>
+<li><strong>More assets / polygons / animations as a proxy for quality.</strong> V3’s 34 Forma assets were a leap because the world had been empty; V4’s gains came from relationships (time ↔ routine, water ↔ section, type ↔ lens), not from piling on more.</li>
+<li><strong>Template chrome.</strong> Chapter counters, corner HUDs, giant numbers, tracked-out mono everywhere.</li>
+<li><strong>Rendering tricks that erase the product.</strong> Over-bloom, chrome-looking “glass”, pasted glints.</li>
+<li><strong>Hidden defects.</strong> The kept failures here (over-exposed first renders, cropped dossier plate, camera blocked by props, vector-lerp NaN, audio import bug, flawed pilot critic packs) are documented with the fixes; hiding them would make the scores less trustworthy, not more.</li>
+</ul>
+<h2>5. Honest assessment of this run as a production system</h2>
+<ul>
+<li>The producer did the creative direction, asset scripting, site engineering, QA and reporting in one continuous session; the three research leads and four blind critics were separate child agents, all pinned to <code>opencode-go/deepseek-v4.1-flash</code>. This is role separation by phase, not a full multi-agent studio with independent builder agents. A future run should try separate builder children per project with isolated folders and a shared frozen interface.</li>
+<li>The pipeline produced a lot of verified work quickly (four MARGINE Cycles scenes finished every render in ~2 minutes on CPU; AUBE captured 600 frames in 13.5 s). The bottleneck was not rendering; it was <strong>taste and verification</strong>: framing, exposure, camera placement, pack fairness, copy.</li>
+<li>Blind critics are same-model critics. They disagreed sharply across sessions (e.g. AUBE V4 overall 91 in pilot C1, 75 in pilot C2, 82.5 in final C3). Treat any single score as noisy evidence; ranges and rankings within the same session are more informative than absolute numbers.</li>
+</ul>
+</main><footer class="doc"><span>Benchmark 04 — Beyond the Expected · fictional projects</span><span><a href="../">Showcase</a> · <a href="report.html">Production report</a> · <a href="evidence.html">Evidence index</a></span></footer></body></html>

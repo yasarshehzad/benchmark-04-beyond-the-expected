@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MARGINE — The Tide Table · Architecture at the edge</title>
+  <meta name="description" content="MARGINE is a fictional architecture practice working at the edge of land and sea. The Tide Table is its V4 digital monograph: a sectional maquette of Casa Anfora you can flood, and four project dossiers.">
+  <meta name="theme-color" content="#130f0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23130f0c'/%3E%3Cpath d='M12 40c8-7 14-7 22 0s14 7 20 0' fill='none' stroke='%23c7d9d6' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M17 28h30M32 17v30' stroke='%23d8a657' stroke-width='3'/%3E%3Ccircle cx='32' cy='28' r='5' fill='%23d8a657'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Fixed header -->
+  <header class="site-head" id="siteHead">
+    <a class="logo" href="#top" aria-label="MARGINE — back to the top">
+      <span class="logo__word">Margine</span><span class="logo__mark" aria-hidden="true">*</span>
+    </a>
+    <p class="site-head__sub">Studio di architettura <span>·</span> Palermo / Lisbona <span>·</span> est. 2014</p>
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <a href="#practice">Practice</a>
+      <a href="#works">Works</a>
+      <a href="#materials">Materials</a>
+      <a href="#workshop">Workshop</a>
+      <a class="site-nav__cta" href="#contact">Write to us <i aria-hidden="true">↗</i></a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span>Index</span><i aria-hidden="true"></i></button>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <p class="kicker">Margine · Indice</p>
+    <a href="#practice">01 — Practice</a>
+    <a href="#works">02 — Works</a>
+    <a href="#materials">03 — Materials</a>
+    <a href="#workshop">04 — Workshop</a>
+    <a href="#contact">05 — Contact</a>
+    <p class="mobile-menu__note">The Tide Table · Digital monograph, V4<br>Palermo / Lisbona</p>
+  </div>
+
+  <main id="main">
+    <!-- ── 01 · HERO / THE TIDE TABLE ───────────────────── -->
+    <section class="hero" id="top" data-theme="dark" aria-labelledby="heroTitle">
+      <div class="hero__stage" aria-live="off">
+        <img class="hero__img is-on" data-tide-img="0" src="assets/img/tide-low.jpg" alt="Sectional architectural maquette of Casa Anfora on a dark walnut table: at low tide the water sits below the lowest steps." fetchpriority="high">
+        <img class="hero__img" data-tide-img="1" src="assets/img/tide-mean.jpg" alt="The Casa Anfora maquette at mean tide: water fills the long basin in front of three arches." loading="lazy">
+        <img class="hero__img" data-tide-img="2" src="assets/img/tide-high.jpg" alt="The Casa Anfora maquette at high tide: water covers the threshold steps." loading="lazy">
+        <img class="hero__img" data-tide-img="3" src="assets/img/tide-equinox.jpg" alt="The Casa Anfora maquette at equinoctial tide: water reaches the base of the columns and enters the loggia." loading="lazy">
+        <div class="hero__shade" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero__top">
+        <p class="kicker kicker--light">Tavola delle maree <span>·</span> Study No. 04 <span>·</span> Digital monograph</p>
+      </div>
+
+      <div class="hero__content">
+        <h1 id="heroTitle">We build at the edge,<br><em>where the sea has a say.</em></h1>
+        <p class="hero__lede">Casa Anfora is a bathhouse that lets the tide decide. Move the brass gauge: the maquette takes the water, and the building changes its mind.</p>
+      </div>
+
+      <!-- Tide instrument -->
+      <div class="gauge" id="gauge" role="group" aria-label="Tide gauge — move the tide through the maquette">
+        <div class="gauge__readout">
+          <div>
+            <p class="gauge__label">Tide datum <span>·</span> Casa Anfora, Favignana</p>
+            <p class="gauge__level"><span id="tideLevel">−0.40 m</span><small id="tideName">Bassa marea</small></p>
+          </div>
+          <div class="gauge__state" aria-live="polite">
+            <p class="gauge__state-title" id="tideTitle">The reef stair shows itself.</p>
+            <p class="gauge__state-note" id="tideNote">At low water the lowest steps dry in the sun; bathers walk down to the rocks.</p>
+          </div>
+        </div>
+        <div class="gauge__control">
+          <div class="gauge__rail" id="gaugeRail">
+            <div class="gauge__track" aria-hidden="true"></div>
+            <div class="gauge__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="gauge__knob" id="gaugeKnob" aria-hidden="true"><span></span></div>
+            <div class="gauge__datum" aria-hidden="true"><span>sea level ±0.00</span></div>
+            <input id="tideRange" type="range" min="0" max="3" step="1" value="0" aria-label="Tide state: low, mean, high or equinox">
+          </div>
+          <div class="gauge__stops" aria-hidden="true">
+            <button type="button" data-stop="0" class="is-on"><b>−0.40</b><small>Bassa</small></button>
+            <button type="button" data-stop="1"><b>±0.00</b><small>Media</small></button>
+            <button type="button" data-stop="2"><b>+1.00</b><small>Alta</small></button>
+            <button type="button" data-stop="3"><b>+2.10</b><small>Equinozio</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__datum" id="heroDatum" aria-hidden="true"><span class="hero__datum-dot"></span><b>TIDE DATUM</b><span id="heroDatumText">−0.40 M</span></div>
+
+      <div class="hero__foot">
+        <a class="scroll-cue" href="#practice"><span class="scroll-cue__line" aria-hidden="true"></span>Scroll to step back from the table</a>
+        <p class="hero__credit">Scale 1:50 <span>·</span> Basswood, plaster, acrylic, water <span>·</span> Working model, tavola 04</p>
+      </div>
+    </section>
+
+    <!-- ── 02 · PRACTICE ─────────────────────────────────── -->
+    <section class="practice paper" id="practice" data-theme="light">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">01 — Practice</p>
+          <p class="sec-head__meta">Palermo 38°07′N · Lisbona 38°43′N</p>
+        </header>
+        <div class="practice__grid">
+          <div class="practice__lead reveal">
+            <h2>A building should know <em>what time it is.</em></h2>
+            <p class="practice__standfirst">MARGINE works on thresholds: rooms, markets and pavilions where the sea, the wind or the evening is allowed to come in and change the programme.</p>
+          </div>
+          <div class="practice__cols">
+            <div class="reveal">
+              <p>We are a small practice split between Palermo and Lisbon. Our buildings are drawn slowly, by hand and in model, before they are drawn in software — because a maquette lets you see what a section is doing before you commit to its materials.</p>
+              <p>Salt air is an honest client. It finds every unfinished joint, every guess about drainage, every place where a wall did not need to be. We design with that scrutiny rather than against it: local stone, lime, terracotta, brass and water, assembled so a building can age in public.</p>
+            </div>
+            <div class="reveal">
+              <p>Each project below began as a physical study on the same walnut table. Water moves in the models, light rakes across plaster, a brass rod records the level. The full-scale buildings follow the same rules they were tested with.</p>
+              <p>This digital monograph is built the way the models are: one camera, one table, four folders. Change the tide. Open a folder. The drawings are in the back.</p>
+              <blockquote class="pull">“Not a line between land and water — <em>a room for the difference.</em>”</blockquote>
+            </div>
+          </div>
+        </div>
+        <dl class="practice__stats reveal">
+          <div><dt>Practice</dt><dd>2014</dd><small>Palermo &amp; Lisbon</small></div>
+          <div><dt>Works on the table</dt><dd>04</dd><small>2023 — 2026</small></div>
+          <div><dt>Element we keep drawing</dt><dd>01</dd><small>The threshold</small></div>
+          <div><dt>Model scale</dt><dd>1:50</dd><small>Sectional, working water</small></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ── 03 · WORKS / FOLDERS ON THE TABLE ─────────────── -->
+    <section class="works" id="works" data-theme="dark">
+      <div class="wrap">
+        <header class="sec-head sec-head--split">
+          <div>
+            <p class="kicker kicker--light">02 — Works</p>
+            <h2 class="works__title reveal">Four folders <em>on the table.</em></h2>
+          </div>
+          <p class="works__intro reveal">Four buildings, one obsession. Open a dossier for the full-scale work, the plan, the section, the material palette and the model notes.</p>
+        </header>
+        <div class="works__list" id="worksList"><!-- built by JS --></div>
+        <p class="works__hint">Every dossier carries a plate, a drafted plan and section, four material specimens and field notes. Use ← → inside a dossier to move between folders.</p>
+      </div>
+    </section>
+
+    <!-- ── 04 · MATERIALS / SPECIMEN DRAWER ──────────────── -->
+    <section class="materials paper" id="materials" data-theme="light">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="kicker">03 — Materials</p>
+          <p class="sec-head__meta">Specimen drawer · four islands, five honest things</p>
+        </header>
+        <div class="materials__head reveal">
+          <h2>Nothing here is <em>pretending.</em></h2>
+          <p>If it looks like travertine, it is travertine. If it shines like brass, it will age like brass. The palette of the practice is short on purpose — so that the same five materials can be recognised in a maquette at 1:50 and a wall at 1:1.</p>
+        </div>
+        <div class="specimens">
+          <article class="specimen specimen--stone reveal">
+            <div class="specimen__art" aria-hidden="true"><span class="specimen__num">01</span><div class="mat-stone"></div></div>
+            <div class="specimen__body">
+              <h3>Travertine <em>of Favignana</em></h3>
+              <p class="specimen__meta">Sedimentary limestone · cut vein, honed · 30–60 mm</p>
+              <p>Quarried a ridge away from two of the four sites. Left honed underfoot, brushed at the waterline so salt bloom can be wiped away without taking the stone with it.</p>
+              <p class="specimen__note">Use: plinths, columns, pool edges, benches.</p>
+            </div>
+          </article>
+          <article class="specimen specimen--lime reveal">
+            <div class="specimen__art" aria-hidden="true"><span class="specimen__num">02</span><div class="mat-lime"></div></div>
+            <div class="specimen__body">
+              <h3>Limewash <em>&amp; salt bloom</em></h3>
+              <p class="specimen__meta">Slaked lime, local sand, mineral pigment · breathable</p>
+              <p>Walls are finished in three coats of limewash, never sealed. Where the sea wind carries salt, the surface blooms pale and then settles; the building records its weather on its face.</p>
+              <p class="specimen__note">Use: courtyard walls, loggia interiors, market hall.</p>
+            </div>
+          </article>
+          <article class="specimen specimen--brass reveal">
+            <div class="specimen__art" aria-hidden="true"><span class="specimen__num">03</span><div class="mat-brass"></div></div>
+            <div class="specimen__body">
+              <h3>Satin brass <em>for the datum</em></h3>
+              <p class="specimen__meta">Solid brass · turned, brushed, unlacquered · 6 mm</p>
+              <p>The only shiny thing we allow. Door pulls, lanterns, tide rods and the oculus ring are all unlacquered brass, handled daily and left to darken where the hand does not go.</p>
+              <p class="specimen__note">Use: tide gauge, lanterns, thresholds, oculus.</p>
+            </div>
+          </article>
+          <article class="specimen specimen--terra reveal">
+            <div class="specimen__art" aria-hidden="true"><span class="specimen__num">04</span><div class="mat-terra"></div></div>
+            <div class="specimen__body">
+              <h3>Terracotta <em>that keeps the hour</em></h3>
+              <p class="specimen__meta">Hand-pressed roof tile &amp; floor cotto · wood-fired</p>
+              <p>Roof tiles and floor tiles come from the same kiln. They hold the heat of the afternoon and give it back to the courtyard at dusk, which is when the long table is laid.</p>
+              <p class="specimen__note">Use: roofs, salt court table floor, planters.</p>
+            </div>
+          </article>
+          <article class="specimen specimen--wood reveal">
+            <div class="specimen__art" aria-hidden="true"><span class="specimen__num">05</span><div class="mat-wood"></div></div>
+            <div class="specimen__body">
+              <h3>Basswood, plaster <em>&amp; water</em></h3>
+              <p class="specimen__meta">The table's own palette · 1:50 working model</p>
+              <p>The maquette is not a picture of the building; it is the first building. Basswood takes the cut, plaster takes the light, acrylic holds the water. If a room cannot be understood at this size, it is not yet designed.</p>
+              <p class="specimen__note">Use: every study on the walnut table.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 05 · WORKSHOP NOTE ────────────────────────────── -->
+    <section class="workshop" id="workshop" data-theme="light">
+      <div class="wrap">
+        <div class="workshop__card reveal">
+          <p class="kicker">04 — Workshop note</p>
+          <h2>We are usually <em>in the workshop</em><br>on Friday afternoons.</h2>
+          <div class="workshop__cols">
+            <div>
+              <p>Write first. We reply to every serious note within a week, usually with questions rather than a brochure. We take on four or five projects a year: houses at the edge, small public rooms, markets, pavilions and the occasional very patient garden.</p>
+              <p>If you are near Palermo or Lisbon, the maquette table is real. Bring a section or a problem; we will make room for it.</p>
+            </div>
+            <div>
+              <p class="workshop__label">For new work</p>
+              <p><a class="big-link" href="mailto:studio@margine.archi">studio@margine.archi</a></p>
+              <p class="workshop__label">To visit</p>
+              <p class="workshop__addr">Via del Bastione 7, Palermo<br>Rua da Boavista 84, 2º, Lisboa</p>
+              <p class="workshop__note">Fictional studio · This is a design benchmark, not a real practice. No real commissions are represented.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 06 · CLOSING / COLOPHON ───────────────────────── -->
+    <footer class="contact" id="contact" data-theme="dark">
+      <div class="wrap">
+        <div class="contact__top">
+          <p class="kicker kicker--light">05 — Colophon</p>
+          <p class="contact__stamp">MARGINE<br><span>Palermo · Lisbona</span></p>
+        </div>
+        <p class="contact__big reveal">Architecture begins where <em>one thing meets another.</em></p>
+        <div class="contact__grid">
+          <div>
+            <p class="contact__label">This edition</p>
+            <p><b>The Tide Table</b> — V4 digital monograph, December 2026.<br>Four maquette states, four field plates, four dossiers, eight drafted drawings, Cycles CPU renders and hand-coded SVG.</p>
+          </div>
+          <div>
+            <p class="contact__label">Originals only</p>
+            <p>No stock photography, no image generators, no paid APIs. Maquette and plates modelled procedurally in Blender; drawings authored in SVG; site hand-built.</p>
+          </div>
+          <div>
+            <p class="contact__label">Previous editions</p>
+            <p><a href="https://yasarshehzad.github.io/benchmark-03-creative-studio-v3/margine/" target="_blank" rel="noopener">MARGINE V3 — The Hour Between ↗</a><br><a href="https://yasarshehzad.github.io/benchmark-02-creative-studio-v2/" target="_blank" rel="noopener">MARGINE V2 — Tide Atlas ↗</a></p>
+          </div>
+        </div>
+        <div class="contact__foot">
+          <span>© 2026 MARGINE (fictional)</span>
+          <a href="../">Benchmark 04 — The making of ↗</a>
+          <a href="#top">Back to the table ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ── DOSSIER OVERLAY ───────────────────────────────── -->
+  <div class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" aria-hidden="true">
+    <div class="dossier__sheet" id="dossierSheet">
+      <header class="dossier__bar">
+        <span class="dossier__brand">Margine <i>—</i> Dossier <b id="dossierIndex">01</b> / 04</span>
+        <span class="dossier__plate-tag" id="dossierTag">PLATE 01 / 02</span>
+        <div class="dossier__bar-actions">
+          <button type="button" class="dossier__nav" id="dossierPrev" aria-label="Previous project">←</button>
+          <button type="button" class="dossier__nav" id="dossierNext" aria-label="Next project">→</button>
+          <button type="button" class="dossier__close" id="dossierClose" aria-label="Close dossier">Close <span aria-hidden="true">✕</span></button>
+        </div>
+      </header>
+      <div class="dossier__scroll" id="dossierScroll">
+        <div class="dossier__layout">
+          <article class="dossier__text" id="dossierText"><!-- JS --></article>
+          <aside class="dossier__visual" id="dossierVisual"><!-- JS --></aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Plate enlarged">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close enlarged plate">Close ✕</button>
+    <figure class="lightbox__fig"><img id="lightboxImg" src="" alt=""><figcaption id="lightboxCap"></figcaption></figure>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
